@@ -1,0 +1,7 @@
+// Cookie banner: stores consent in localStorage
+function showCookieBanner(){ const banner = document.getElementById('cookie-banner'); if(!banner) return; const consent = localStorage.getItem('cookieConsent'); if(!consent){ banner.hidden = false; } }
+function acceptAllCookies(){ localStorage.setItem('cookieConsent', JSON.stringify({analytics:true})); document.getElementById('cookie-banner').hidden = true; }
+function manageCookies(){ document.getElementById('cookie-modal').hidden = false; }
+function saveCookiePrefs(){ const analytics = document.getElementById('cookie-analytics').checked; localStorage.setItem('cookieConsent', JSON.stringify({analytics:!!analytics})); document.getElementById('cookie-modal').hidden = true; document.getElementById('cookie-banner').hidden = true; }
+function closeCookieModal(){ document.getElementById('cookie-modal').hidden = true; }
+document.addEventListener('DOMContentLoaded', ()=>{ showCookieBanner(); document.getElementById('accept-cookies').addEventListener('click', acceptAllCookies); document.getElementById('manage-cookies').addEventListener('click', manageCookies); document.getElementById('save-cookies').addEventListener('click', saveCookiePrefs); document.getElementById('close-cookies').addEventListener('click', closeCookieModal); });
